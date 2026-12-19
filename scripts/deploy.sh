@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 set -eo pipefail
-root=$1
-major=$2
-revision=$3
+root=saidi-power
+major=22
+revision=${SSH_ORIGINAL_COMMAND:-}
+[[ "$revision" =~ ^[0-9a-f]{40}$ ]] || exit 2
 cd "$HOME/$root"
 source "$HOME/nodevenv/$root/$major/bin/activate"
 set -u
@@ -14,6 +15,7 @@ fi
 git diff --quiet && git diff --cached --quiet || { echo "Tracked files have local changes"; exit 1; }
 previous=$(git rev-parse HEAD)
 restart() {
+  printf "%s" "$(git rev-parse HEAD)" > .revision
   cloudlinux-selector restart --json --interpreter nodejs --user "$(id -un)" --app-root "$root/"
 }
 install_dependencies() {
@@ -33,8 +35,8 @@ git switch --detach "$revision"
 install_dependencies
 restart
 for attempt in {1..12}; do
-  if curl -fsS --max-time 8 https://saidipower.com.np/healthz | grep -q '"status":"ok"' &&
-     curl -fsS --max-time 8 https://saidipower.com.np/ | grep -q 'Saidi Khola'; then
+  if curl -fsS --max-time 8 --resolve saidipower.com.np:80:182.93.80.120 \
+    http://saidipower.com.np/healthz | grep -Fq "\"revision\":\"$revision\""; then
     exit 0
   fi
   sleep 5

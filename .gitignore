@@ -20,3 +20,6 @@ build/
 media/*
 !media/project/
 data/
+node_modules
+tmp/
+.revision
