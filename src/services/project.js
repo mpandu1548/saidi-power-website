@@ -1,10 +1,13 @@
 const { sequelize, GalleryImage, NewsNotice, TeamMember } = require('../models');
 
+const { migrateLeadership } = require('./leadership');
+
 // Import once so editors can change or remove these entries permanently.
 async function importProject() {
   await sequelize.transaction({ type: 'IMMEDIATE' }, async transaction => {
     const [[{ user_version: version }]] = await sequelize.query('PRAGMA user_version', { transaction });
-    if (version >= 2) return;
+    if (version >= 3) return;
+    if (version === 2) return migrateLeadership(transaction);
     if (version < 1) {
       const photos = [
         ['powerhouse', 'Saidi Khola powerhouse at Saiti Ghatta'],
@@ -43,7 +46,7 @@ async function importProject() {
     await GalleryImage.bulkCreate(archive.map(([file, title], index) => ({
       title, order: index + 4, image: `project/${file}.jpg`, createdAt: new Date(),
     })), { transaction });
-    await sequelize.query('PRAGMA user_version = 2', { transaction });
+    await migrateLeadership(transaction);
   });
 }
 module.exports = { importProject };

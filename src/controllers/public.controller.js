@@ -42,7 +42,7 @@ exports.chairman = async (req, res, next) => {
   try {
     // The Chairman's portrait is managed with the team directory, so this page
     // always uses the same image visitors see in Our Team.
-    const chairman = (await activeMembers()).find((member) => /\bchairman\b/i.test(member.position));
+    const chairman = (await activeMembers()).find((member) => member.position.toLowerCase() === 'chairman' && member.bio);
     return render(res, 'chairman.html', 'chairman', { chairman });
   } catch (error) { return next(error); }
 };

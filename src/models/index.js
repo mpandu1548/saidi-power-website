@@ -4,7 +4,7 @@ const { sequelize } = require('../config/database');
 const TeamMember = sequelize.define('TeamMember', {
   name: { type: DataTypes.STRING(150), allowNull: false },
   position: { type: DataTypes.STRING(150), allowNull: false },
-  category: { type: DataTypes.ENUM('leadership', 'board', 'advisor', 'technical', 'corporate'), allowNull: false, defaultValue: 'technical' },
+  category: { type: DataTypes.ENUM('leadership', 'board', 'advisor', 'management', 'technical', 'corporate'), allowNull: false, defaultValue: 'technical' },
   photo: { type: DataTypes.STRING(255), allowNull: true },
   bio: { type: DataTypes.TEXT, allowNull: false, defaultValue: '' },
   order: { type: DataTypes.INTEGER.UNSIGNED, allowNull: false, defaultValue: 0 },

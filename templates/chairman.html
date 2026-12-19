@@ -1,10 +1,21 @@
 {% extends "base.html" %}
-{% block title %}Chairman | Saidi Power{% endblock %}
+{% block title %}Chairman's Message | Saidi Power{% endblock %}
 {% block content %}
-<section class="page-header"><div class="container"><h1>{{ chairman.name or "Chairman" }}</h1></div></section>
-<section class="chairman-section py-5"><div class="container">
-{% if chairman.photoUrl %}<img class="img-fluid rounded mb-4" width="320" src="{{ chairman.photoUrl }}" alt="{{ chairman.name }}">{% endif %}
-<p style="white-space:pre-line">{{ chairman.bio }}</p>
-<a href="/about/">About Saidi Power</a>
-</div></section>
+<section class="page-header">
+    <div class="container">
+        <span class="section-label">Leadership</span>
+        <h1>Chairman's Message</h1>
+    </div>
+</section>
+<article class="container chairman-letter">
+    {% if chairman %}
+    {% if chairman.photoUrl %}
+    <img src="{{ chairman.photoUrl }}" alt="{{ chairman.name }}" class="rounded mb-4" width="180">
+    {% endif %}
+    {% for paragraph in chairman.bio.split('\n\n') %}
+    <p>{{ paragraph }}</p>
+    {% endfor %}
+    {% endif %}
+    <a href="/about/#people"><i class="bi bi-arrow-left me-2"></i>Board and Management</a>
+</article>
 {% endblock %}

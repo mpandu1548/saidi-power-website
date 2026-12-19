@@ -120,3 +120,11 @@ main .project-showcase__caption :is(strong,i) {color:var(--lime)}
 .nepali-story {margin-bottom:24px;color:var(--teal)}
 .nepali-story summary {font-weight:650;margin-bottom:12px}
 .about-project-image img {object-fit:cover}
+
+.chairman-letter {max-width:760px;padding-block:clamp(36px,6vw,80px);font-size:1.08rem;line-height:1.85}
+.chairman-letter p {white-space:pre-line;margin-bottom:1.4em}
+.chairman-letter p:last-of-type {font-weight:650;color:var(--pine)}
+.chairman-letter a {color:var(--teal);font-weight:600}
+main .chairman-message-button {background:var(--pine);border-radius:5px}
+main .chairman-message-button:hover,main .chairman-message-button:focus-visible {background:var(--teal)}
+#people .about-team-card:has(.chairman-message-button) {flex-basis:250px;max-width:100%}

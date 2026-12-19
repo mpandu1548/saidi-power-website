@@ -4,9 +4,11 @@ const { requireAdmin, login } = require('../middleware/auth');
 const { uploadTo, uploadManyTo, uploadNewsAssets } = require('../middleware/upload');
 const { validateMultipartCsrf } = require('../middleware/csrf');
 
+const { categoryLabels } = require('../services/content');
+
 const router = express.Router();
 const resources = {
-  team: { model: TeamMember, title: 'Team members', fields: ['name', 'position', 'category', 'bio', 'order', 'isActive'], upload: 'photo', order: [['order', 'ASC'], ['name', 'ASC']] },
+  team: { model: TeamMember, categoryLabels, title: 'Team members', fields: ['name', 'position', 'category', 'bio', 'order', 'isActive'], upload: 'photo', order: [['order', 'ASC'], ['name', 'ASC']] },
   gallery: { model: GalleryImage, title: 'Gallery images', fields: ['title', 'description', 'order', 'isActive'], upload: 'image', order: [['order', 'ASC'], ['created_at', 'DESC']] },
   news: { model: NewsNotice, title: 'News & notices', fields: ['title', 'content', 'publishedDate', 'isPublished'], upload: 'image', order: [['published_date', 'DESC']] },
 };

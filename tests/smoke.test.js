@@ -37,6 +37,15 @@ async function main() {
   assert.equal(await TeamMember.count({ where: { name: 'Kushal Thapa' } }), 2);
   for (const photo of await GalleryImage.findAll()) assert.ok(fs.existsSync(path.join('media', photo.image)));
   assert.equal(await NewsNotice.count(), 1);
+  const { categoryLabels, activeMembers } = require('../src/services/content');
+  assert.deepEqual(Object.values(categoryLabels), ['Leadership', 'Board of Directors', 'Advisors', 'Management Team', 'Technical Team', 'Corporate Support']);
+  const [chairman] = await activeMembers();
+  assert.equal(chairman.position, 'Chairman');
+  assert.equal(chairman.name, 'Kushal Thapa');
+  assert.equal(await TeamMember.count({ where: { category: 'management' } }), 3);
+  const letter = await render('chairman.html', { chairman });
+  assert.match(letter, /0.65 m³\/s/);
+  assert.match(letter, /Kushal Thapa\nChairman\nSaidi Power Company Limited/);
   const [member, image, notice, contactMessage] = await Promise.all([
     TeamMember.create({ name: 'Test Chairman', position: 'Chairman', category: 'leadership', order: 1 }),
     GalleryImage.create({ title: 'Test Gallery Image', image: 'gallery/photo1.jpg', order: 1, createdAt: new Date() }),
@@ -45,7 +54,7 @@ async function main() {
   ]);
   const galleryImage = { ...image.get({ plain: true }), imageUrl: '/media/gallery/photo1.jpg' };
   const noticeWithAttachment = { ...notice.get({ plain: true }), attachmentUrl: '/media/news/test-notice.pdf' };
-  const context = { page: 'home', isAdmin: true, messages: { error: [], success: [] }, csrfToken: 'test-token', members: [member], category_list: [{ grouper: 'Leadership', list: [member] }], images: [galleryImage], notices: [notice], latest_news: [notice], notice: noticeWithAttachment, gallery_images: [galleryImage], aboutImage: galleryImage, aboutProjectImage: galleryImage, projectImage: galleryImage, message_sent: false, config: { title: 'Team members', fields: ['name', 'position', 'category', 'bio', 'order', 'isActive'], upload: 'photo' }, name: 'team', items: [member], item: member, counts: { team: 1, gallery: 1, news: 1, messages: 1 }, messagesList: [contactMessage] };
+  const context = { page: 'home', isAdmin: true, messages: { error: [], success: [] }, csrfToken: 'test-token', members: [member], category_list: [{ grouper: 'Leadership', list: [member] }], images: [galleryImage], notices: [notice], latest_news: [notice], notice: noticeWithAttachment, gallery_images: [galleryImage], aboutImage: galleryImage, aboutProjectImage: galleryImage, projectImage: galleryImage, message_sent: false, config: { categoryLabels, title: 'Team members', fields: ['name', 'position', 'category', 'bio', 'order', 'isActive'], upload: 'photo' }, name: 'team', items: [member], item: member, counts: { team: 1, gallery: 1, news: 1, messages: 1 }, messagesList: [contactMessage] };
   for (const page of ['home.html', 'about.html', 'chairman.html', 'project.html', 'gallery.html', 'team.html', 'news.html', 'news-detail.html', 'contact.html', 'admin/login.html', 'admin/dashboard.html', 'admin/list.html', 'admin/form.html', 'admin/messages.html', 'admin/gallery-batch.html']) {
     const html = await render(page, { ...context, notices: [noticeWithAttachment], latest_news: [noticeWithAttachment] });
     assert.ok(html.length > 100, `${page} should render content`);

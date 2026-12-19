@@ -11,7 +11,7 @@
             OUR TEAM
         </span>
 
-        <h1>People Behind Saidi Power</h1>
+        <h1>Board and Management</h1>
 
         <p>
             Our dedicated professionals bring together expertise in renewable
@@ -91,13 +91,13 @@
 
                             <p>{{ member.position }}</p>
 
-                            {% if member.bio %}
+                            {% if member.bio and member.position | lower != 'chairman' %}
                             <small>{{ member.bio }}</small>
                             {% endif %}
 
                             {% if member.position | lower == 'chairman' and member.bio %}
                             <a class="chairman-message-button" href="/chairman/" aria-label="Read {{ member.name }}'s message">
-                                Chairman’s Profile <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                                Chairman's Message <i class="bi bi-arrow-right" aria-hidden="true"></i>
                             </a>
                             {% endif %}
 
