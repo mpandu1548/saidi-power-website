@@ -55,6 +55,12 @@ async function main() {
     if (page === 'news.html' || page === 'home.html') assert.match(html, /\/news\/\d+\//, `${page} should link to a readable news page`);
     if (page === 'news-detail.html') assert.match(html, /Back to News/, 'News detail should include a route back to the index');
     if (page === 'home.html' || page === 'contact.html') assert.match(html, /Machhapuchhre/, `${page} should use the configured map coordinates`);
+    if (page === 'home.html' || page === 'contact.html') {
+      for (const detail of ['Street Number 22, Malepatan-5, Pokhara', 'tel:+97761450136', 'tel:+9779846517666', 'mailto:saidihydro@gmail.com']) {
+        assert.ok(html.includes(detail), detail);
+      }
+      assert.doesNotMatch(html, /To be confirmed/);
+    }
     if (page === 'contact.html') {
       assert.match(html, /name="company"[\s\S]*?required/, 'Company should be required');
       assert.match(html, /name="phone"[\s\S]*?required/, 'Phone should be required');

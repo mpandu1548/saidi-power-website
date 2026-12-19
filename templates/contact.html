@@ -65,35 +65,7 @@
                 <div class="contact-info">
 
 
-                    <!-- ADDRESS -->
-
-                    <div class="contact-item">
-
-                        <div class="contact-icon">
-                            <i class="bi bi-geo-alt"></i>
-                        </div>
-
-                        <div>
-
-                            <strong>
-                                Project location
-                            </strong>
-
-                            <p>
-                                Machhapuchhre Rural Municipality–6<br>
-                                Kaski, Nepal
-                            </p>
-
-                        </div>
-
-                    </div>
-
-                    {% for label, icon in [["Office address","building"],["Email","envelope"],["Phone","telephone"]] %}
-                    <div class="contact-item">
-                        <div class="contact-icon"><i class="bi bi-{{ icon }}"></i></div>
-                        <div><strong>{{ label }}</strong><p>To be confirmed</p></div>
-                    </div>
-                    {% endfor %}
+                    {% include "includes/office.html" %}
                 </div>
 
             </div>

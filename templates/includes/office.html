@@ -1,0 +1,18 @@
+{% set address = "Street Number 22, Malepatan-5, Pokhara, Gandaki Province, Nepal" %}
+{% set officeMap = "https://www.google.com/maps/search/?api=1&query=Street+Number+22+Malepatan+Pokhara+Nepal" %}
+{% set contacts = [
+    ["Office address", "geo-alt", officeMap, address],
+    ["Phone", "telephone", "tel:+97761450136", "+977 61 450136"],
+    ["Mobile", "phone", "tel:+9779846517666", "9846517666"],
+    ["Email", "envelope", "mailto:saidihydro@gmail.com", "saidihydro@gmail.com"]
+] %}
+{% for label, icon, link, value in contacts %}
+    {% if compact %}
+    <a href="{{ link }}"><i class="bi bi-{{ icon }}" aria-hidden="true"></i> {{ value }}</a>
+    {% else %}
+    <div class="contact-item">
+        <div class="contact-icon"><i class="bi bi-{{ icon }}" aria-hidden="true"></i></div>
+        <div><strong>{{ label }}</strong><p><a href="{{ link }}">{{ value }}</a></p></div>
+    </div>
+    {% endif %}
+{% endfor %}
