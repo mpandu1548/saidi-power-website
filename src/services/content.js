@@ -1,8 +1,8 @@
 const { Op } = require('sequelize');
 const { TeamMember, GalleryImage, NewsNotice } = require('../models');
 
-const categoryLabels = { leadership: 'Leadership', board: 'Board of Directors', advisor: 'Advisors', technical: 'Technical Team', corporate: 'Corporate Support' };
-const categoryOrder = ['leadership', 'board', 'advisor', 'technical', 'corporate'];
+const categoryLabels = { leadership: 'Management Team', board: 'Board of Directors', advisor: 'Advisors', technical: 'Technical Team', corporate: 'Corporate Support' };
+const categoryOrder = ['board', 'leadership', 'advisor', 'technical', 'corporate'];
 
 function present(record, imageField) {
   const data = record.get ? record.get({ plain: true }) : record;

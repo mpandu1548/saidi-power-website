@@ -11,9 +11,11 @@ exports.home = async (req, res, next) => {
     const [latest_news, gallery_images] = await Promise.all([publishedNews(3), activeGallery()]);
     return render(res, 'home.html', 'home', {
       latest_news,
-      gallery_images: gallery_images.slice(0, 3),
-      aboutImage: gallery_images[3] || gallery_images[0],
-      projectImage: gallery_images[4] || gallery_images[1] || gallery_images[0],
+      gallery_images: ['hillside', 'operator', 'waterway'].map(file =>
+        gallery_images.find(photo => photo.image === `project/${file}.jpg`)
+      ).filter(Boolean),
+      aboutImage: gallery_images.find(photo => photo.image === 'project/team.jpg') || gallery_images[0],
+      projectImage: gallery_images[1] || gallery_images[0],
     });
   } catch (error) { return next(error); }
 };
@@ -23,7 +25,11 @@ exports.about = async (req, res, next) => {
     const category_list = categoryOrder
       .map((category) => ({ grouper: categoryLabels[category], list: members.filter((member) => member.category === category) }))
       .filter((group) => group.list.length);
-    return render(res, 'about.html', 'about', { category_list, aboutProjectImage: galleryImages[2] || galleryImages[0] });
+    return render(res, 'about.html', 'about', {
+      category_list,
+      aboutProjectImage: galleryImages.find(photo => photo.image === 'project/team.jpg') || galleryImages[0],
+      waterway: galleryImages.find(photo => photo.image === 'project/waterway.jpg'),
+    });
   } catch (error) { return next(error); }
 };
 exports.project = async (req, res, next) => {

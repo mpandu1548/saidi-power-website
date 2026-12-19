@@ -2,7 +2,7 @@
 
 Express and Nunjucks site for the Saidi Khola Hydropower Project. Use Node.js 22, run `npm ci`, copy `.env.example` to `.env`, then run `npm start`. The default URL is http://localhost:3000. Run `npm run check` and `npm test` before publishing.
 
-The first startup imports four site photos and a July 2024 construction update. Editors manage news, gallery, team and enquiries at `/naren`. The chairman profile uses the chairman’s biography. Edit public contact details in `templates/includes/office.html`. The embedded map shows the municipality.
+The initial database includes four report photographs and a July 2024 update. Schema version 2 imports four more photographs and six board and management roles from https://saidi-power.com/. The project specifications use the July 2024 report where the former website has placeholders or contradictory measurements. Editors manage news, gallery, team and enquiries at `/naren`. The chairman profile uses the chairman’s biography. Edit public contact details in `templates/includes/office.html`. The embedded map shows the municipality.
 
 ## Production
 

@@ -1,87 +1,54 @@
 {% extends "base.html" %}
-
-{% block title %}About Us | Saidi Power{% endblock %}
-
+{% block title %}Our Company | Saidi Power{% endblock %}
 {% block content %}
-
-<!-- PAGE HEADER -->
 <section class="page-header">
     <div class="container">
-
-        <span class="section-label">
-            ABOUT SAIDI POWER
-        </span>
-
-        <h1>Powering Nepal's Clean Energy Future</h1>
-
-        <p>Hydropower from the hills of Kaski, Nepal.</p>
-
+        <span class="section-label">About Saidi Power</span>
+        <h1>Our roots in Kaski</h1>
+        <p>From a group of investors in 2006 to a public hydropower company in Pokhara.</p>
     </div>
 </section>
-
-
-<!-- ABOUT COMPANY -->
-<section class="about-main py-5">
-
-    <div class="container">
-
-        <div class="row align-items-center g-5">
-
-            <div class="col-lg-7">
-
-                <span class="section-label">
-                    WHO WE ARE
-                </span>
-
-                <h2>Saidi Power Company Limited</h2>
-                <p>Established in 2063 B.S., Saidi Power Company Limited develops hydropower in Nepal’s Gandaki Province. Our project takes its water from Saiti Khola, a mountain stream in Kaski District.</p>
-                <p>The road from Hemja passes through Milan Chowk on its way to Saiti Ghatta. A service road follows the buried pipe uphill from the powerhouse to the intake, giving crews access to both ends of the project.</p>
-            </div>
-
-
-            <div class="col-lg-5">
-
-                <div class="about-highlight-card">
-
-                    <div class="highlight-number">
-                        999 kW
-                    </div>
-
-                    <div class="highlight-title">
-                        Installed Capacity
-                    </div>
-
-                    <hr>
-
-                    <div class="highlight-number">
-                        203.5 m
-                    </div>
-
-                    <div class="highlight-title">
-                        Gross Head
-                    </div>
-
-                    <hr>
-
-                    <div class="highlight-number">
-                        12.1 km²
-                    </div>
-
-                    <div class="highlight-title">
-                        Catchment at Intake
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
+<section class="company-story container">
+    <div>
+        <span class="section-label">Company history</span>
+        <h2>Saidi Power Company Limited</h2>
+        <p>On 26 July 2006, investors from several professional fields came together to develop hydropower in Nepal. The company drew on local capital and foreign direct investment.</p>
+        <p>The Saidi Khola plant began operating on 18 October 2022. On 26 June 2024, Saidi Power became a public limited company.</p>
+        <details class="nepali-story" lang="ne" id="nepali">
+            <summary>कम्पनीको परिचय नेपालीमा</summary>
+            <p>साइदी पावर कम्पनी लिमिटेडको स्थापना सन् २००६ जुलाई २६ मा भएको हो। विभिन्न पेसामा संलग्न लगानीकर्ताहरूले स्थानीय स्रोत र प्रत्यक्ष वैदेशिक लगानी जुटाएर कम्पनी सुरु गरेका हुन्। सन् २०२४ जुन २६ मा कम्पनी पब्लिक लिमिटेडमा रूपान्तरण भयो।</p>
+            <p>कास्कीको माछापुच्छ्रे गाउँपालिकामा रहेको ९९९ किलोवाट क्षमताको साइदी खोला जलविद्युत् आयोजनाले सन् २०२२ अक्टोबर १८ देखि विद्युत् उत्पादन गर्दै आएको छ। कम्पनीको कार्यालय पोखरा–५, मालेपाटनमा छ।</p>
+        </details>
+        <a class="btn btn-project" href="#people">Board and management <i class="bi bi-arrow-down ms-2"></i></a>
     </div>
-
+    {% if aboutProjectImage %}<img src="{{ aboutProjectImage.imageUrl }}" alt="{{ aboutProjectImage.title }}">{% endif %}
+</section>
+<section class="company-principles">
+    <div class="container">
+        <span class="section-label">What guides us</span>
+        <h2>Our direction</h2>
+        <details open id="mission">
+            <summary>Mission and vision</summary>
+            <p>We aim to make renewable electricity accessible across Nepal and reduce dependence on imported energy. Our job is to operate hydropower plants reliably and earn lasting returns for shareholders.</p>
+        </details>
+        <details id="values">
+            <summary>Core values</summary>
+            <p>Integrity and honesty mean reporting openly to shareholders, employees and partners. Fairness and inclusion mean making room for women and underrepresented communities in our work.</p>
+            <p>We aim to lead by example, work professionally and treat contractors, regulators and colleagues with respect. Safety and the protection of the river guide daily operations.</p>
+        </details>
+        <details id="strategy">
+            <summary>Investment and operations</summary>
+            <p>Saidi identifies promising renewable energy sites and works with engineers, contractors, lenders and investors to build, own and operate hydropower projects.</p>
+            <p>We coordinate with local authorities, Nepal’s energy and environment agencies, the Nepal Electricity Authority and financial regulators. Our strategy considers reinvesting project earnings and raising capital through public share offerings to fund future projects.</p>
+        </details>
+        <details>
+            <summary>Community work</summary>
+            <p>The project supports local employment, improvements to access roads and assistance programmes for lower-income households around Saiti Ghatta.</p>
+        </details>
+    </div>
 </section>
 {% if category_list.length %}
-<section class="about-team-section py-5">
+<section id="people" class="about-team-section py-5">
 
     <div class="container">
 
@@ -93,13 +60,8 @@
             </span>
 
             <h2>
-                The People Behind Saidi Power
+                Board and management
             </h2>
-
-            <p>
-                Experienced professionals working together to develop
-                reliable and sustainable renewable energy infrastructure.
-            </p>
 
         </div>
 
@@ -110,13 +72,11 @@
             <div class="about-team-grid">
                 {% for member in category.list %}
                 <article class="about-team-card">
+                    {% if member.photo %}
                     <div class="about-team-photo">
-                        {% if member.photo %}
                         <img src="{{ member.photoUrl }}" alt="{{ member.name }}" loading="lazy" decoding="async">
-                        {% else %}
-                        <div class="about-team-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
-                        {% endif %}
                     </div>
+                    {% endif %}
                     <div class="about-team-info">
                         <h4>{{ member.name }}</h4>
                         <p>{{ member.position }}</p>
@@ -147,7 +107,7 @@
             <div class="col-lg-6">
 
                 <span class="section-label">
-                    OUR FLAGSHIP DEVELOPMENT
+                    HOW WATER REACHES THE TURBINES
                 </span>
 
                 <h2>
@@ -161,9 +121,9 @@
 
 
             <div class="col-lg-6">
-                {% if aboutProjectImage %}
+                {% if waterway %}
                 <div class="about-project-image">
-                    <img src="{{ aboutProjectImage.imageUrl }}" alt="{{ aboutProjectImage.title }}" loading="lazy" decoding="async">
+                    <img src="{{ waterway.imageUrl }}" alt="{{ waterway.title }}" loading="lazy" decoding="async">
                 </div>
                 {% endif %}
 

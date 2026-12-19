@@ -31,6 +31,9 @@ app.set('views', viewsPath);
 app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: false }));
 app.use('/vendor/bootstrap', express.static(path.join(__dirname, '../node_modules/bootstrap/dist')));
 app.use('/vendor/icons', express.static(path.join(__dirname, '../node_modules/bootstrap-icons/font')));
+for (const font of ['fraunces', 'dm-sans']) {
+  app.use(`/vendor/fonts/${font}`, express.static(path.join(__dirname, '../node_modules/@fontsource-variable', font, 'files')));
+}
 app.use(express.urlencoded({ extended: false }));
 app.use(express.static(path.join(process.cwd(), 'static')));
 app.use('/static', express.static(path.join(process.cwd(), 'static')));
@@ -58,6 +61,7 @@ const revision = fs.existsSync('.revision') ? fs.readFileSync('.revision', 'utf8
 app.get('/healthz', (req, res) => res.status(200).json({ status: 'ok', revision }));
 app.use('/contact/', rateLimit({ windowMs: 15 * 60 * 1000, limit: 20, standardHeaders: true, legacyHeaders: false }));
 app.use('/', publicRoutes);
+app.post('/naren/login', rateLimit({ windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: false }));
 app.use('/naren', adminRoutes);
 app.use((req, res) => res.status(404).send('Page not found'));
 app.use((error, req, res, next) => { console.error(error); res.status(error.status || 500).send(error.status ? error.message : 'An unexpected error occurred.'); });

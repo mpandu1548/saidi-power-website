@@ -4,80 +4,42 @@
 
 {% block content %}
 
-<!-- =========================================
-     HERO
-========================================= -->
-
-<section class="hero-section">
-
-    <div class="hero-overlay">
-
-    </div>
-
-    <div class="container">
-
-        <div class="hero-content">
-            <div class="hero-text">
-
-                <div class="hero-label">
-                    <i class="bi bi-water"></i>
-                    Kaski • Nepal
-                </div>
-
-                <h1>
-                    Saidi Khola
-                    <span>Hydropower Project</span>
-                </h1>
-
-                <p class="hero-description">
-                    Saidi Power Company Limited harnesses the flow of Saiti Khola in Nepal’s Gandaki Province to generate electricity.
-                </p>
-
-                <div class="hero-highlights">
-
-                    <div>
-                        <strong>999 kW</strong>
-                        <span>Project Capacity</span>
-                    </div>
-
-                    <div>
-                        <strong>203.5 m</strong>
-                        <span>Gross Head</span>
-                    </div>
-
-                    <div>
-                        <strong>0.65 m³/s</strong>
-                        <span>Design Flow</span>
-                    </div>
-
-                </div>
-
-                <div class="hero-buttons">
-
-                    <a href="/project/"
-                       class="btn btn-primary-custom">
-                        Explore Our Project
-                        <i class="bi bi-arrow-right ms-2"></i>
-                    </a>
-
-                    <a href="/about/"
-                       class="btn btn-outline-light-custom">
-                        About Saidi Power
-                    </a>
-
-                </div>
-
-            </div>
-
+<section class="river-intro">
+    <div class="river-copy">
+        <div class="river-location"><i class="bi bi-water"></i> Kaski, Gandaki Province</div>
+        <h1>Power from<br><em>Saidi Khola.</em></h1>
+        <p>In the hills above Pokhara, two turbines turn the flow of Saiti Khola into electricity for Nepal’s national grid.</p>
+        <div class="river-links">
+            <a href="/project/">Explore the project <i class="bi bi-arrow-right"></i></a>
+            <a href="/about/">Our story</a>
         </div>
-
     </div>
-
-    <div class="hero-scroll">
-        <i class="bi bi-chevron-down"></i>
+    <div class="river-photos carousel slide" id="projectPhotos" aria-label="Saidi Khola photographs">
+        <div class="carousel-inner">
+            {% for photo in gallery_images %}
+            <figure class="carousel-item {% if loop.first %}active{% endif %}">
+                <img src="{{ photo.imageUrl }}" alt="{{ photo.title }}" {% if loop.first %}fetchpriority="high"{% endif %}>
+                <figcaption>{{ photo.title }}</figcaption>
+            </figure>
+            {% else %}
+            <figure class="carousel-item active"><img src="/media/project/powerhouse.jpg" alt="Saidi Khola powerhouse"></figure>
+            {% endfor %}
+        </div>
+        {% if gallery_images.length > 1 %}
+        <div class="river-controls">
+            <button type="button" data-bs-target="#projectPhotos" data-bs-slide="prev" aria-label="Previous photograph"><i class="bi bi-arrow-left"></i></button>
+            <button type="button" data-bs-target="#projectPhotos" data-bs-slide="next" aria-label="Next photograph"><i class="bi bi-arrow-right"></i></button>
+        </div>
+        {% endif %}
     </div>
-
 </section>
+<div class="river-facts">
+    <dl class="container">
+        {% for value, unit, label in [["999", "kW", "Installed capacity"], ["203.5", "m", "Gross head"], ["0.65", "m³/s", "Design flow"], ["2022", "", "Operating since"]] %}
+        <div><dt>{{ label }}</dt><dd>{{ value }} <small>{{ unit }}</small></dd></div>
+        {% endfor %}
+    </dl>
+</div>
 <section class="home-about-section">
 
     <div class="container">
@@ -91,19 +53,10 @@
                 </div>
 
                 <h2 class="home-section-title">
-                    Building Nepal's
-                    <span>Clean Energy Future</span>
+                    The people behind the power
                 </h2>
-
-                <p>Saidi Power Company Limited is based in Nepal. Our 999 kW hydropower project lies in Ward 6 of Machhapuchhre Rural Municipality, Kaski.</p>
-                <p>From the intake on Saiti Khola, water flows through a canal and a buried steel pipe to the powerhouse at Saiti Ghatta.</p>
-
-                <a href="/about/"
-                   class="btn btn-project">
-                    Discover More
-                    <i class="bi bi-arrow-right ms-2"></i>
-                </a>
-
+                <p>Saidi Power began in 2006 with a group of investors from Nepal and abroad. Today our team in Pokhara and at Saiti Ghatta runs the 999 kW Saidi Khola Hydropower Project.</p>
+                <a href="/about/#people" class="btn btn-project">Meet our team <i class="bi bi-arrow-right ms-2"></i></a>
             </div>
 
             <div class="col-lg-6">
@@ -143,7 +96,7 @@
             <div class="col-lg-6">
 
                 <div class="section-label">
-                    FLAGSHIP DEVELOPMENT
+                    INSIDE THE POWERHOUSE
                 </div>
 
                 <h2 class="flagship-title">
@@ -155,7 +108,7 @@
                 </div>
 
 
-                <p>Water drops 203.5 metres from the intake to the powerhouse. Two Pelton turbines convert the energy of the falling water into rotation that drives the generators.</p>
+                <p>Water descends 203.5 metres through a buried steel pipe. At the powerhouse, jets of water spin two Pelton turbines, each connected to its own generator.</p>
 
                 <div class="project-info-grid">
 

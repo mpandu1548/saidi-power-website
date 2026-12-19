@@ -32,7 +32,10 @@ async function validateMultipart(req, res) {
 async function main() {
   await initialiseDatabase();
   await initialiseDatabase();
-  assert.equal(await GalleryImage.count(), 4);
+  assert.equal(await GalleryImage.count(), 8);
+  assert.equal(await TeamMember.count(), 6);
+  assert.equal(await TeamMember.count({ where: { name: 'Kushal Thapa' } }), 2);
+  for (const photo of await GalleryImage.findAll()) assert.ok(fs.existsSync(path.join('media', photo.image)));
   assert.equal(await NewsNotice.count(), 1);
   const [member, image, notice, contactMessage] = await Promise.all([
     TeamMember.create({ name: 'Test Chairman', position: 'Chairman', category: 'leadership', order: 1 }),
@@ -46,7 +49,7 @@ async function main() {
   for (const page of ['home.html', 'about.html', 'chairman.html', 'project.html', 'gallery.html', 'team.html', 'news.html', 'news-detail.html', 'contact.html', 'admin/login.html', 'admin/dashboard.html', 'admin/list.html', 'admin/form.html', 'admin/messages.html', 'admin/gallery-batch.html']) {
     const html = await render(page, { ...context, notices: [noticeWithAttachment], latest_news: [noticeWithAttachment] });
     assert.ok(html.length > 100, `${page} should render content`);
-    assert.doesNotMatch(html, /Baidehi|Solar PV|Rautahat/i);
+    assert.doesNotMatch(html, /Baidehi|Solar PV|Rautahat|Clean Energy for Nepal|990 MW/i);
     if (page === 'home.html' || page === 'about.html') assert.match(html, /\/media\/gallery\/photo1\.jpg/, `${page} should use configured gallery imagery`);
     if (page === 'project.html') assert.match(html, /project-showcase/, 'Project page should use a dedicated two-column introduction');
     if (page === 'gallery.html') assert.doesNotMatch(html, />\s*Test Gallery Image\s*</, 'Gallery should not show image title captions');
