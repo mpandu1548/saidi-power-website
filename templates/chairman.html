@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Chairman | Saidi Power{% endblock %}
+{% block content %}
+<section class="page-header"><div class="container"><h1>{{ chairman.name or "Chairman" }}</h1></div></section>
+<section class="chairman-section py-5"><div class="container">
+{% if chairman.photoUrl %}<img class="img-fluid rounded mb-4" width="320" src="{{ chairman.photoUrl }}" alt="{{ chairman.name }}">{% endif %}
+<p style="white-space:pre-line">{{ chairman.bio }}</p>
+<a href="/about/">About Saidi Power</a>
+</div></section>
+{% endblock %}

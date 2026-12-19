@@ -1,0 +1,133 @@
+{% extends "base.html" %}
+
+{% block title %}Saidi Khola Hydropower Project | Saidi Power{% endblock %}
+
+{% block content %}
+
+<!-- PROJECT INTRODUCTION -->
+<section class="project-showcase">
+    <div class="container">
+        <div class="project-showcase__grid">
+            <div class="project-showcase__copy">
+                <span class="section-label">OUR FLAGSHIP DEVELOPMENT</span>
+                <h1>Saidi Khola Hydropower Project</h1>
+                <p class="project-showcase__lead">A 999 kW hydropower project on Saiti Khola in Kaski District, Nepal.</p>
+                <p>A buried steel pipe carries water down the hillside to two Pelton turbines at Saiti Ghatta. Inside the powerhouse, each turbine drives a three-phase generator.</p>
+                <p>A transformer raises the voltage for the three-kilometre transmission line to Mardi powerhouse.</p>
+                <div class="project-showcase__details">
+                    <div><i class="bi bi-geo-alt"></i><span>Location<strong>Machhapuchhre, Kaski</strong></span></div>
+                    <div><i class="bi bi-diagram-3"></i><span>Grid connection<strong>Via Mardi</strong></span></div>
+                </div>
+                <a href="#project-overview" class="btn btn-project">View full project details <i class="bi bi-arrow-down ms-2"></i></a>
+            </div>
+            {% if projectImage %}
+            <div class="project-showcase__image">
+                <img src="{{ projectImage.imageUrl }}" alt="{{ projectImage.title }}" loading="lazy" decoding="async">
+                <div class="project-showcase__caption"><i class="bi bi-water"></i><span>Two Pelton units<br><strong>999 kW</strong></span></div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+
+<!-- PROJECT HIGHLIGHTS -->
+
+<section class="project-highlights py-5">
+
+    <div class="container">
+
+        <div class="section-heading-center">
+
+            <span class="section-label">
+                PROJECT AT A GLANCE
+            </span>
+
+            <h2>Key Project Information</h2>
+
+        </div>
+
+
+        <div class="row g-4 mt-4">
+
+            <div class="col-lg-3 col-md-6">
+                <div class="project-stat-card">
+                    <i class="bi bi-lightning-charge"></i>
+                    <strong>999 kW</strong>
+                    <span>Installed Capacity</span>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="project-stat-card">
+                    <i class="bi bi-water"></i>
+                    <strong>203.5 m</strong>
+                    <span>Gross Head</span>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="project-stat-card">
+                    <i class="bi bi-battery-charging"></i>
+                    <strong>0.65 m³/s</strong>
+                    <span>Design Flow</span>
+                </div>
+            </div>
+
+            <div class="col-lg-3 col-md-6">
+                <div class="project-stat-card">
+                    <i class="bi bi-calendar3"></i>
+                    <strong>3 km</strong>
+                    <span>Transmission Line</span>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- PROJECT OVERVIEW -->
+
+<section class="project-overview py-5" id="project-overview">
+
+    <div class="container">
+
+        <div class="section-heading-center">
+
+            <span class="section-label">
+                PROJECT OVERVIEW
+            </span>
+
+            <h2>Project Details</h2>
+
+        </div>
+
+
+        <div class="table-responsive mt-4">
+
+            <table class="table project-table">
+
+                <tbody>
+                    <tr><th scope="row">Project</th><td>Saidi Khola Hydropower Project</td></tr>
+                    <tr><th scope="row">Developer</th><td>Saidi Power Company Limited</td></tr>
+                    <tr><th scope="row">Site</th><td>Machhapuchhre Rural Municipality–6, Kaski</td></tr>
+                    <tr><th scope="row">River</th><td>Saiti Khola</td></tr>
+                    <tr><th scope="row">Intake catchment</th><td>12.1 km²</td></tr>
+                    <tr><th scope="row">Gross head</th><td>203.5 m</td></tr>
+                    <tr><th scope="row">Rated net head</th><td>193.06 m</td></tr>
+                    <tr><th scope="row">Design discharge</th><td>0.65 m³/s</td></tr>
+                    <tr><th scope="row">Penstock</th><td>1,690 m long, 0.60 m diameter</td></tr>
+                    <tr><th scope="row">Turbines</th><td>Two Pelton units, 531 kW each</td></tr>
+                    <tr><th scope="row">Generators</th><td>Three-phase synchronous, 625 kVA each</td></tr>
+                    <tr><th scope="row">Step-up transformer</th><td>1,250 kVA</td></tr>
+                    <tr><th scope="row">Transmission line</th><td>3 km to Mardi powerhouse</td></tr>
+                </tbody>
+            </table>
+            <p class="text-secondary">Source — Saidi Khola Hydropower Project progress report, July 2024.</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

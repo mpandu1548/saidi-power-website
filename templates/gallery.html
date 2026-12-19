@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block title %}Gallery | Saidi Power{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+        <span class="section-label">PROJECT GALLERY</span>
+        <h1>Saidi Khola Hydropower Project</h1>
+        <p>
+            The powerhouse, turbines, controls and waterway in July 2024.
+        </p>
+    </div>
+</section>
+
+
+<section class="gallery-page py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            {% if images.length %}
+            {% for image in images %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <div class="gallery-card">
+
+                    <button class="gallery-image-wrapper" type="button" data-gallery-image="{{ image.imageUrl }}" data-gallery-alt="{{ image.title }}" aria-label="View {{ image.title }} fullscreen">
+
+                        <img
+                            src="{{ image.imageUrl }}"
+                            alt="{{ image.title }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+
+                        <div class="gallery-overlay">
+                            <i class="bi bi-arrows-fullscreen"></i>
+                        </div>
+
+                    </button>
+
+                </div>
+
+            </div>
+
+            {% else %}
+
+            <div class="col-12">
+
+                <div class="gallery-empty text-center">
+
+                    <i class="bi bi-images"></i>
+
+                    <h4>Project Gallery</h4>
+
+                    <p>
+                        Project photographs and updates will be added here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+<div class="gallery-lightbox" id="gallery-lightbox" hidden role="dialog" aria-modal="true" aria-label="Fullscreen gallery image">
+    <button class="gallery-lightbox__close" type="button" aria-label="Close fullscreen image"><i class="bi bi-x-lg"></i></button>
+    <img class="gallery-lightbox__image" src="" alt="">
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+(() => {
+    const lightbox = document.querySelector('#gallery-lightbox');
+    const lightboxImage = lightbox?.querySelector('.gallery-lightbox__image');
+    const closeButton = lightbox?.querySelector('.gallery-lightbox__close');
+    const close = () => { lightbox.hidden = true; lightboxImage.src = ''; document.body.classList.remove('lightbox-open'); };
+    document.querySelectorAll('[data-gallery-image]').forEach((button) => button.addEventListener('click', () => {
+        lightboxImage.src = button.dataset.galleryImage;
+        lightboxImage.alt = button.dataset.galleryAlt || 'Gallery image';
+        lightbox.hidden = false;
+        document.body.classList.add('lightbox-open');
+        closeButton.focus();
+    }));
+    closeButton?.addEventListener('click', close);
+    lightbox?.addEventListener('click', (event) => { if (event.target === lightbox) close(); });
+    document.addEventListener('keydown', (event) => { if (event.key === 'Escape' && !lightbox.hidden) close(); });
+})();
+</script>
+{% endblock %}

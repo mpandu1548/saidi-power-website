@@ -1,0 +1,305 @@
+{% extends "base.html" %}
+
+{% block title %}Saidi Power | Saidi Khola Hydropower Project{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+     HERO
+========================================= -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay">
+
+    </div>
+
+    <div class="container">
+
+        <div class="hero-content">
+            <div class="hero-text">
+
+                <div class="hero-label">
+                    <i class="bi bi-water"></i>
+                    Kaski • Nepal
+                </div>
+
+                <h1>
+                    Saidi Khola
+                    <span>Hydropower Project</span>
+                </h1>
+
+                <p class="hero-description">
+                    Saidi Power Company Limited harnesses the flow of Saiti Khola in Nepal’s Gandaki Province to generate electricity.
+                </p>
+
+                <div class="hero-highlights">
+
+                    <div>
+                        <strong>999 kW</strong>
+                        <span>Project Capacity</span>
+                    </div>
+
+                    <div>
+                        <strong>203.5 m</strong>
+                        <span>Gross Head</span>
+                    </div>
+
+                    <div>
+                        <strong>0.65 m³/s</strong>
+                        <span>Design Flow</span>
+                    </div>
+
+                </div>
+
+                <div class="hero-buttons">
+
+                    <a href="/project/"
+                       class="btn btn-primary-custom">
+                        Explore Our Project
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+
+                    <a href="/about/"
+                       class="btn btn-outline-light-custom">
+                        About Saidi Power
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="hero-scroll">
+        <i class="bi bi-chevron-down"></i>
+    </div>
+
+</section>
+<section class="home-about-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="section-label">
+                    ABOUT SAIDI POWER
+                </div>
+
+                <h2 class="home-section-title">
+                    Building Nepal's
+                    <span>Clean Energy Future</span>
+                </h2>
+
+                <p>Saidi Power Company Limited is based in Nepal. Our 999 kW hydropower project lies in Ward 6 of Machhapuchhre Rural Municipality, Kaski.</p>
+                <p>From the intake on Saiti Khola, water flows through a canal and a buried steel pipe to the powerhouse at Saiti Ghatta.</p>
+
+                <a href="/about/"
+                   class="btn btn-project">
+                    Discover More
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+            <div class="col-lg-6">
+
+                <div class="home-about-image">
+                    {% if aboutImage %}
+                    <img src="{{ aboutImage.imageUrl }}" alt="{{ aboutImage.title }}" loading="lazy" decoding="async">
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="flagship-project-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <div class="flagship-project-image">
+                    {% if projectImage %}
+                    <img src="{{ projectImage.imageUrl }}" alt="{{ projectImage.title }}" loading="lazy" decoding="async">
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            <div class="col-lg-6">
+
+                <div class="section-label">
+                    FLAGSHIP DEVELOPMENT
+                </div>
+
+                <h2 class="flagship-title">
+                    Saidi Khola Hydropower Project
+                </h2>
+
+                <div class="project-capacity">
+                    999 kW <span>Installed capacity</span>
+                </div>
+
+
+                <p>Water drops 203.5 metres from the intake to the powerhouse. Two Pelton turbines convert the energy of the falling water into rotation that drives the generators.</p>
+
+                <div class="project-info-grid">
+
+                    <div>
+                        <span>Location</span>
+                        <strong>Machhapuchhre, Kaski</strong>
+                    </div>
+
+                    <div>
+                        <span>Province</span>
+                        <strong>Gandaki Province</strong>
+                    </div>
+
+                    <div>
+                        <span>Transmission Line</span>
+                        <strong>3 km</strong>
+                    </div>
+
+                    <div>
+                        <span>Turbines</span>
+                        <strong>2 × Pelton</strong>
+                    </div>
+
+                </div>
+
+
+                <a href="/project/"
+                   class="btn btn-project">
+                    View Project Details
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+<section class="latest-news-section">
+
+    <div class="container">
+
+        <div class="news-heading">
+
+            <div>
+
+                <div class="section-label">
+                    NEWS & NOTICES
+                </div>
+
+                <h2>
+                    Latest Updates
+                </h2>
+
+            </div>
+
+            <a href="/news/"
+               class="news-view-link">
+                View All
+                <i class="bi bi-arrow-right"></i>
+            </a>
+
+        </div>
+
+
+        {% if latest_news %}
+
+        <div class="row g-4">
+
+            {% for notice in latest_news %}
+
+            <div class="col-md-6 col-lg-4">
+
+                <article class="news-card">
+
+                    {% if notice.image %}
+
+                        <img src="{{ notice.imageUrl }}"
+                             class="news-card-image"
+                             alt="{{ notice.title }}"
+                             loading="lazy"
+                             decoding="async">
+
+                    {% else %}
+
+                        <div class="news-card-image-placeholder">
+                            <i class="bi bi-newspaper"></i>
+                        </div>
+
+                    {% endif %}
+
+
+                    <div class="news-card-body">
+
+                        <div class="news-date">
+                            {{ notice.publishedDate|date('F d, Y') }}
+                        </div>
+
+                        <h3><a href="/news/{{ notice.id }}/">{{ notice.title }}</a></h3>
+
+                        <p>
+                            {{ notice.content|truncatewords(25) }}
+                        </p>
+
+                        <a class="news-read-link" href="/news/{{ notice.id }}/">
+                            Read full notice <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        {% if notice.attachmentUrl %}
+                        <a class="news-document-link" href="{{ notice.attachmentUrl }}" target="_blank" rel="noopener">
+                            <i class="bi bi-file-earmark-arrow-down"></i> Download document
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+
+        <div class="news-empty">
+
+            <i class="bi bi-newspaper"></i>
+
+            <h4>No News or Notices Yet</h4>
+
+            <p>
+                Company news and official notices will be published here.
+            </p>
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+</section>
+
+
+{% endblock %}

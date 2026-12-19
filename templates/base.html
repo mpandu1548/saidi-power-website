@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Saidi Power{% endblock %}</title>
+    <link rel="icon" href="/static/images/logo.jpg">
+    <meta name="description" content="Saidi Power Company Limited and the 999 kW Saidi Khola Hydropower Project in Machhapuchhre, Kaski, Nepal.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap -->
+    <link
+        href="/vendor/bootstrap/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="/vendor/icons/bootstrap-icons.min.css"
+    >
+
+    <!-- Custom CSS -->
+    <link
+        rel="stylesheet"
+        href="/static/css/style.css?v=20260813-7"
+    >
+
+    {% block extra_css %}
+    {% endblock %}
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    {% include 'includes/navbar.html' %}
+
+    <!-- Main Content -->
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include 'includes/footer.html' %}
+
+
+    <!-- Bootstrap JS -->
+    <script
+        src="/vendor/bootstrap/js/bootstrap.bundle.min.js">
+    </script>
+
+    <script>
+        (() => {
+            const navbar = document.querySelector('.saidi-navbar');
+            const setNavbarState = () => navbar?.classList.toggle('is-scrolled', window.scrollY > 24);
+            setNavbarState();
+            window.addEventListener('scroll', setNavbarState, { passive: true });
+
+            if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+            const revealTargets = document.querySelectorAll([
+                '.home-about-section .row > div', '.why-card', '.flagship-project-section .row > div',
+                '.latest-news-section .news-card', '.home-contact-card', '.page-header .container',
+                '.about-main .row > div', '.about-team-card', '.team-card', '.gallery-card', '.news-card',
+                '.contact-section .row > div', '.chairman-section .row > div', '.project-showcase__copy',
+                '.project-showcase__image', '.project-showcase__art', '.project-stat-card', '.technology-card',
+                '.environment-card', '.advantage-list', '.project-overview .table-responsive'
+            ].join(','));
+
+            if (!('IntersectionObserver' in window)) return;
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -28px' });
+
+            revealTargets.forEach((target, index) => {
+                target.style.setProperty('--reveal-delay', `${Math.min(index % 4, 3) * 65}ms`);
+                target.classList.add('will-reveal');
+                observer.observe(target);
+            });
+        })();
+    </script>
+
+    {% block extra_js %}
+    {% endblock %}
+
+</body>
+</html>

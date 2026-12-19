@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block title %}About Us | Saidi Power{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+
+        <span class="section-label">
+            ABOUT SAIDI POWER
+        </span>
+
+        <h1>Powering Nepal's Clean Energy Future</h1>
+
+        <p>Hydropower from the hills of Kaski, Nepal.</p>
+
+    </div>
+</section>
+
+
+<!-- ABOUT COMPANY -->
+<section class="about-main py-5">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-7">
+
+                <span class="section-label">
+                    WHO WE ARE
+                </span>
+
+                <h2>Saidi Power Company Limited</h2>
+                <p>Established in 2063 B.S., Saidi Power Company Limited develops hydropower in Nepal’s Gandaki Province. Our project takes its water from Saiti Khola, a mountain stream in Kaski District.</p>
+                <p>The road from Hemja passes through Milan Chowk on its way to Saiti Ghatta. A service road follows the buried pipe uphill from the powerhouse to the intake, giving crews access to both ends of the project.</p>
+            </div>
+
+
+            <div class="col-lg-5">
+
+                <div class="about-highlight-card">
+
+                    <div class="highlight-number">
+                        999 kW
+                    </div>
+
+                    <div class="highlight-title">
+                        Installed Capacity
+                    </div>
+
+                    <hr>
+
+                    <div class="highlight-number">
+                        203.5 m
+                    </div>
+
+                    <div class="highlight-title">
+                        Gross Head
+                    </div>
+
+                    <hr>
+
+                    <div class="highlight-number">
+                        12.1 km²
+                    </div>
+
+                    <div class="highlight-title">
+                        Catchment at Intake
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{% if category_list.length %}
+<section class="about-team-section py-5">
+
+    <div class="container">
+
+        <!-- SECTION HEADING -->
+        <div class="section-heading-center mb-5">
+
+            <span class="section-label">
+                OUR TEAM
+            </span>
+
+            <h2>
+                The People Behind Saidi Power
+            </h2>
+
+            <p>
+                Experienced professionals working together to develop
+                reliable and sustainable renewable energy infrastructure.
+            </p>
+
+        </div>
+
+
+        {% for category in category_list %}
+        <div class="about-team-category">
+            <h3>{{ category.grouper }}</h3>
+            <div class="about-team-grid">
+                {% for member in category.list %}
+                <article class="about-team-card">
+                    <div class="about-team-photo">
+                        {% if member.photo %}
+                        <img src="{{ member.photoUrl }}" alt="{{ member.name }}" loading="lazy" decoding="async">
+                        {% else %}
+                        <div class="about-team-placeholder" aria-hidden="true"><i class="bi bi-person"></i></div>
+                        {% endif %}
+                    </div>
+                    <div class="about-team-info">
+                        <h4>{{ member.name }}</h4>
+                        <p>{{ member.position }}</p>
+                        {% if member.position | lower == 'chairman' and member.bio %}
+                        <a class="chairman-message-button" href="/chairman/" aria-label="Read {{ member.name }}'s message">
+                            Chairman’s Profile <i class="bi bi-arrow-right" aria-hidden="true"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
+                {% endfor %}
+            </div>
+        </div>
+        {% else %}
+        <div class="about-team-empty">Our team information will be available soon.</div>
+        {% endfor %}
+
+    </div>
+
+</section>
+{% endif %}
+<section class="about-project-section">
+
+    <div class="container">
+
+        <div class="row align-items-center g-5">
+
+            <div class="col-lg-6">
+
+                <span class="section-label">
+                    OUR FLAGSHIP DEVELOPMENT
+                </span>
+
+                <h2>
+                    Saidi Khola Hydropower Project
+                </h2>
+
+                <p>Four gates regulate the water entering the system. Gravel and finer sediment settle out before the water enters the steel pipe that feeds the turbines.</p>
+                <p>After passing through the turbines, the water leaves the powerhouse through a 35-metre covered channel.</p>
+                <a class="btn btn-project" href="/project/">Explore the project</a>
+            </div>
+
+
+            <div class="col-lg-6">
+                {% if aboutProjectImage %}
+                <div class="about-project-image">
+                    <img src="{{ aboutProjectImage.imageUrl }}" alt="{{ aboutProjectImage.title }}" loading="lazy" decoding="async">
+                </div>
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+{% endblock %}

@@ -1,0 +1,55 @@
+name: Test and deploy Saidi Power
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - run: npm test
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    concurrency:
+      group: saidi-production
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Deploy tested revision over SSH
+        env:
+          HOST: ${{ secrets.SERVER_HOST }}
+          PORT: ${{ secrets.SERVER_PORT || '22' }}
+          LOGIN: ${{ secrets.SERVER_USER }}
+          KEY: ${{ secrets.SERVER_SSH_KEY }}
+          HOST_KEYS: ${{ secrets.SERVER_KNOWN_HOSTS }}
+          APP_ROOT: ${{ vars.APP_ROOT }}
+          NODE_MAJOR: ${{ vars.NODE_MAJOR || '22' }}
+        run: |
+          set -euo pipefail
+          [[ "$APP_ROOT" =~ ^[a-zA-Z0-9_-]+$ && "$NODE_MAJOR" =~ ^[0-9]+$ ]]
+          umask 077
+          mkdir -p ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          printf '%s\n' "$HOST_KEYS" > ~/.ssh/known_hosts
+          ssh -o BatchMode=yes -o StrictHostKeyChecking=yes -i ~/.ssh/deploy -p "$PORT" \
+            "$LOGIN@$HOST" "bash -s -- $APP_ROOT $NODE_MAJOR $GITHUB_SHA" < scripts/deploy.sh

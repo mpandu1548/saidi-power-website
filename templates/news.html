@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}News & Notices | Saidi Power{% endblock %}
+
+{% block content %}
+
+<section class="page-header">
+    <div class="container">
+
+        <span class="section-label">
+            NEWS & NOTICES
+        </span>
+
+        <h1>Latest Updates</h1>
+
+        <p>
+            Updates, announcements and developments from Saidi Power.
+        </p>
+
+    </div>
+</section>
+
+
+<section class="news-page py-5">
+
+    <div class="container">
+
+        <div class="row g-4">
+
+            {% if notices.length %}
+            {% for notice in notices %}
+
+            <div class="col-lg-4 col-md-6">
+
+                <article class="news-card">
+
+                    {% if notice.image %}
+
+                    <div class="news-image">
+                        <img
+                            src="{{ notice.imageUrl }}"
+                            alt="{{ notice.title }}"
+                            loading="lazy"
+                            decoding="async"
+                        >
+                    </div>
+
+                    {% endif %}
+
+
+                    <div class="news-content">
+
+                        <span class="news-date">
+                            {{ notice.publishedDate|date('d M Y') }}
+                        </span>
+
+                        <h3><a href="/news/{{ notice.id }}/">{{ notice.title }}</a></h3>
+
+                        <p>
+                            {{ notice.content }}
+                        </p>
+
+                        <a class="news-read-link" href="/news/{{ notice.id }}/">
+                            Read full notice <i class="bi bi-arrow-right"></i>
+                        </a>
+
+                        {% if notice.attachmentUrl %}
+                        <a class="news-document-link" href="{{ notice.attachmentUrl }}" target="_blank" rel="noopener">
+                            <i class="bi bi-file-earmark-arrow-down"></i> Download document
+                        </a>
+                        {% endif %}
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            {% else %}
+
+            <div class="col-12">
+
+                <div class="news-empty text-center">
+
+                    <i class="bi bi-newspaper"></i>
+
+                    <h4>News & Notices</h4>
+
+                    <p>
+                        Updates and announcements will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+            {% endif %}
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
