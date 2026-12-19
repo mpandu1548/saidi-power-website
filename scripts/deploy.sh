@@ -16,7 +16,21 @@ git diff --quiet && git diff --cached --quiet || { echo "Tracked files have loca
 previous=$(git rev-parse HEAD)
 restart() {
   printf "%s" "$(git rev-parse HEAD)" > .revision
+  # LiteSpeed can leave a worker serving the old revision after restart.txt.
+  # Capture existing application workers only, then recheck before SIGTERM.
+  local proc
+  local workers=()
+  for proc in /proc/[0-9]*; do
+    if [[ $(readlink "$proc/cwd") == "$PWD" ]] && grep -q '^lsnode:' "$proc/comm"; then
+      workers+=("$proc")
+    fi
+  done
   cloudlinux-selector restart --json --interpreter nodejs --user "$(id -un)" --app-root "$root/"
+  for proc in "${workers[@]}"; do
+    if [[ $(readlink "$proc/cwd") == "$PWD" ]] && grep -q '^lsnode:' "$proc/comm"; then
+      kill -TERM "${proc##*/}" || true
+    fi
+  done
 }
 install_dependencies() {
   # CloudLinux manages node_modules as a symlink into the virtual environment.
